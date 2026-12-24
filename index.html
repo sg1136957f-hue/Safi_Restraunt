@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم صافي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #ec4899;
+      --primary-dark: #be185d;
+      --accent: #f59e0b;
+      --bg: #fff7fb;
+      --surface: #ffffff;
+      --text: #1f1621;
+      --muted: #6b5b6e;
+      --border: #fce7f3;
+      --shadow: 0 12px 28px -6px rgba(190, 24, 93, 0.14), 0 4px 12px -6px rgba(31, 22, 33, 0.06);
+      --radius: 18px;
+      --chat--color-primary: var(--primary);
+      --chat--color-primary-shade-50: #db2777;
+      --chat--color-primary-shade-100: var(--primary-dark);
+      --chat--color-secondary: #1f1621;
+      --chat--toggle--background: var(--primary);
+      --chat--toggle--hover--background: #db2777;
+      --chat--toggle--active--background: var(--primary-dark);
+      --chat--toggle--color: #ffffff;
+      --chat--header--background: #831843;
+      --chat--header--color: #ffffff;
+      --chat--message--user--background: var(--primary);
+      --chat--message--user--color: #ffffff;
+      --chat--window--right: 20px;
+      --chat--window--bottom: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 247, 251, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 84px 0 72px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 20% 0%, #fbcfe8 0%, var(--bg) 68%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fdf2f8;
+      color: var(--primary-dark);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: 1px solid #f9a8d4;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 610px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-dark), #d97706);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Services Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fdf2f8, #fef3c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .contact-item span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 92px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 600px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 0.88rem;
+      }
+
+      .hero {
+        padding: 58px 0 48px;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo">🍰 مطعم صافي</a>
+      <nav class="nav-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <span class="badge">مخبوزات طازجة تُحضّر يوميًا</span>
+      <h1>أهلاً بكم في مطعم صافي</h1>
+      <p>نقدم لكم الكيك والمعجنات بنكهات غنية وتفاصيل تفتح النفس، من الكيك اليومي الفاخر إلى المعجنات الساخنة.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">اكتشف خدماتنا</a>
+        <a href="#contact" class="btn btn-outline">تواصل معنا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>خدماتنا</h2>
+        <p>تشكيلة مختارة بعناية للمناسبات والضيافة واللقاءات اليومية</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">🎂</div>
+          <h3>كيك المناسبات والضيافة</h3>
+          <p>كيك طري بطبقات كريمية ونكهات متنوعة، مصمم ليكون نجم مناسباتكم وتجمعاتكم.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🥐</div>
+          <h3>معجنات مخبوزة طازجة</h3>
+          <p>كرواسون وفطائر ومعجنات مالحة وحلوة تُخبز بدفعات متتالية لتصلكم بقوام مثالي.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎁</div>
+          <h3>بوكسات وطلبات مخصصة</h3>
+          <p>تنسيق صناديق ضيافة وتحضير طلبات مسبقة حسب العدد والذوق مع تغليف أنيق.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>تواصل معنا</h2>
+        <p>نستقبل طلباتكم واستفساراتكم بكل ترحيب</p>
+      </div>
+      <div class="contact-box">
+        <div class="contact-item">
+          <strong>📞 الهاتف والطلب</strong>
+          <span>050 000 0000</span>
+        </div>
+        <div class="contact-item">
+          <strong>⏰ أوقات العمل</strong>
+          <span>يوميًا من 8:00 صباحًا حتى 11:30 مساءً</span>
+        </div>
+        <div class="contact-item">
+          <strong>📍 الموقع</strong>
+          <span>الشارع الرئيسي - حي الورد</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 مطعم صافي. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- n8n Chat Widget -->
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+      webhookUrl: 'https://did222it.app.n8n.cloud/webhook/d6aff8c1-b262-4f95-aa1b-59bf5c708267/chat',
+      initialMessages: [
+        'أهلاً وسهلاً 👋',
+        'كيف أقدر أساعدك اليوم؟'
+      ],
+      i18n: {
+        en: {
+          title: 'أهلاً بك 👋',
+          subtitle: 'اسألني أي شي',
+          inputPlaceholder: 'اكتب رسالتك...',
+          getStarted: 'محادثة جديدة'
+        }
+      }
+    });
+  </script>
+</body>
+</html>
